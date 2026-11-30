@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diplomatic Box — дипломатиялық сыйлық жинақтары</title>
+  <meta name="description" content="Diplomatic Box — шетелдік делегацияларға, елшіліктерге және іскерлік кездесулерге арналған ұлттық нақыштағы премиум сыйлық жинақтары.">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwQjI1NDUiLz48cmVjdCB4PSIxNCIgeT0iMjQiIHdpZHRoPSIzNiIgaGVpZ2h0PSIyNiIgcng9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0M5QTIyNyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTEiIHk9IjE3IiB3aWR0aD0iNDIiIGhlaWdodD0iOSIgcng9IjIiIGZpbGw9IiNDOUEyMjciLz48cGF0aCBkPSJNMzIgMTd2MzMiIHN0cm9rZT0iIzBCMjU0NSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTMyIDE3Yy00LTgtMTMtNy0xMS0xIDEgMyA3IDMgMTEgMXptMCAwYzQtOCAxMy03IDExLTEtMSAzLTcgMy0xMSAxeiIgZmlsbD0iIzAwQUZDQSIvPjwvc3ZnPgo=" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy: #0B2545;
+  --navy-2: #13315C;
+  --gold: #C9A227;
+  --gold-d: #A9861A;
+  --sky: #00AFCA;
+  --ivory: #FAF7F0;
+  --paper: #FFFFFF;
+  --ink: #1B2430;
+  --muted: #5B6573;
+  --line: #E6DFCC;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(11, 37, 69, .10);
+  --serif: "Noto Serif", Georgia, "Times New Roman", serif;
+  --sans: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--paper); line-height: 1.6; font-size: 16px; }
+img, svg { max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.2; color: var(--navy); margin: 0 0 .5em; }
+h1 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); }
+h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
+h3 { font-size: 1.15rem; }
+p { margin: 0 0 1em; }
+.container { width: min(1160px, 100% - 32px); margin-inline: auto; }
+.narrow { width: min(820px, 100% - 32px); }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--gold); padding: 8px 12px; z-index: 100; }
+.skip:focus { left: 8px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; font-weight: 600; color: var(--gold-d); margin-bottom: .6rem; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 2px solid transparent; cursor: pointer; font-size: .98rem; font-family: var(--sans); transition: transform .15s, background .15s, color .15s; }
+.btn:hover { transform: translateY(-1px); }
+.btn-gold { background: var(--gold); color: var(--navy); }
+.btn-gold:hover { background: #D8B23A; }
+.btn-ghost { border-color: rgba(255,255,255,.55); color: #fff; }
+.btn-outline { border-color: var(--navy); color: var(--navy); background: transparent; }
+.btn-outline:hover { background: var(--navy); color: #fff; }
+.btn-sm { padding: 9px 16px; font-size: .9rem; }
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(11,37,69,.96); backdrop-filter: blur(8px); color: #fff; }
+.header-inner { display: flex; align-items: center; gap: 20px; height: 68px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-family: var(--serif); font-size: 1.2rem; }
+.logo strong { color: var(--gold); font-weight: 700; }
+.main-nav { display: flex; align-items: center; gap: 22px; margin-left: auto; }
+.main-nav a { text-decoration: none; font-size: .94rem; opacity: .9; }
+.main-nav a:not(.btn):hover { color: var(--gold); opacity: 1; }
+.lang { display: flex; gap: 6px; font-size: .75rem; }
+.lang span { padding: 3px 7px; border-radius: 6px; border: 1px solid rgba(255,255,255,.25); }
+.lang .active { background: var(--gold); color: var(--navy); border-color: var(--gold); font-weight: 700; }
+.lang .soon { opacity: .45; cursor: not-allowed; }
+.burger { display: none; background: none; border: 0; width: 44px; height: 44px; cursor: pointer; padding: 10px; }
+.burger span { display: block; height: 2px; background: #fff; margin: 5px 0; transition: .2s; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; background: radial-gradient(1200px 500px at 80% 10%, #1C4478 0%, var(--navy) 60%); color: #fff; padding: 84px 0 96px; }
+.ornament-bg { position: absolute; inset: 0; opacity: .07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M60 90V60M60 60c-6-14-22-20-34-12-9 6-6 20 4 20 8 0 10-10 3-12M60 60c6-14 22-20 34-12 9 6 6 20-4 20-8 0-10-10-3-12M60 60c-4-8-4-16 0-22 4 6 4 14 0 22' fill='none' stroke='%23C9A227' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"); background-size: 120px; }
+.hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+.hero h1 { color: #fff; }
+.hero h1 span { color: var(--gold); }
+.hero .eyebrow { color: var(--sky); }
+.lead { font-size: 1.12rem; color: rgba(255,255,255,.85); max-width: 620px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 36px; }
+.hero-stats { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.hero-stats li { border-top: 1px solid rgba(255,255,255,.2); padding-top: 12px; }
+.hero-stats strong { display: block; font-family: var(--serif); font-size: 1.7rem; color: var(--gold); }
+.hero-stats span { font-size: .85rem; color: rgba(255,255,255,.75); }
+.hero-visual { position: relative; }
+.hero-card { background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.04)); border: 1px solid rgba(255,255,255,.18); border-radius: 24px; padding: 34px 30px 26px; box-shadow: 0 30px 60px rgba(0,0,0,.25); }
+.hero-tag span { display: block; font-family: var(--serif); font-size: 1.3rem; color: var(--gold); }
+.hero-tag small { color: rgba(255,255,255,.75); }
+.hero-badge { position: absolute; right: -10px; bottom: -52px; display: flex; align-items: center; gap: 10px; background: var(--ivory); color: var(--navy); border-radius: 14px; padding: 10px 14px; box-shadow: var(--shadow); max-width: 260px; font-size: .82rem; }
+.hero-badge svg { width: 48px; height: 24px; color: var(--gold-d); flex: none; }
+
+/* Box illustration colours */
+.box-ill { width: 100%; height: auto; display: block; margin: 0 auto 12px; filter: drop-shadow(0 12px 18px rgba(11,37,69,.18)); }
+.business { --box-body: #F1EBDC; --box-lid: #E2D7BC; --box-ribbon: #0B2545; --box-ornament: #A9861A; }
+.country { --box-body: #0E8FA6; --box-lid: #00AFCA; --box-ribbon: #C9A227; --box-ornament: #FFFFFF; }
+.embassy { --box-body: #13315C; --box-lid: #0B2545; --box-ribbon: #C9A227; --box-ornament: #C9A227; }
+.vip { --box-body: #6E1E2F; --box-lid: #561523; --box-ribbon: #D8B23A; --box-ornament: #D8B23A; }
+
+/* Sections */
+.section { padding: 88px 0; }
+.section-ivory { background: var(--ivory); }
+.section-navy { background: var(--navy); color: #fff; }
+.section-navy h2, .section-navy h3 { color: #fff; }
+.section-head { max-width: 760px; margin-bottom: 44px; }
+.section-head p:not(.eyebrow) { color: var(--muted); }
+.section-head.light p:not(.eyebrow) { color: rgba(255,255,255,.8); }
+
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.feature { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+.feature p { color: var(--muted); margin: 0; }
+.f-icon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--navy); color: var(--gold); font-size: 1.25rem; margin-bottom: 14px; }
+
+.boxes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.box-card { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; display: flex; flex-direction: column; box-shadow: 0 2px 0 rgba(0,0,0,.02); }
+.box-card.featured { border: 2px solid var(--gold); box-shadow: var(--shadow); }
+.box-card .box-ill { max-width: 190px; }
+.box-card .price { font-family: var(--serif); font-size: 1.6rem; color: var(--gold-d); font-weight: 700; margin-bottom: .4em; }
+.box-card p { color: var(--muted); font-size: .95rem; }
+.box-card ul { padding-left: 18px; margin: 0 0 20px; font-size: .93rem; }
+.box-card .btn { margin-top: auto; }
+.ribbon { position: absolute; top: 14px; right: 14px; background: var(--gold); color: var(--navy); font-size: .72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+
+.collections { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.col-card { border-radius: var(--radius); padding: 26px 22px; background: var(--ivory); border: 1px solid var(--line); position: relative; overflow: hidden; }
+.col-card::after { content: ""; position: absolute; right: -40px; bottom: -40px; width: 130px; height: 130px; border-radius: 50%; background: var(--accent); opacity: .12; }
+.col-card.jp { --accent: #BC002D; } .col-card.tr { --accent: #E30A17; } .col-card.fr { --accent: #1E3A8A; } .col-card.cn { --accent: #DE2910; }
+.col-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.col-top h3 { margin: 0; }
+.col-code { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: var(--gold); font-weight: 700; font-size: .85rem; flex: none; }
+.col-items { font-size: .95rem; }
+.col-feature { font-size: .88rem; color: var(--gold-d); font-weight: 600; margin: 0; }
+.soon-line { margin-top: 26px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.soon-line span { border: 1px dashed var(--gold); border-radius: 999px; padding: 4px 12px; font-size: .88rem; color: var(--navy); }
+
+.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.services article { border: 1px solid rgba(255,255,255,.15); border-radius: var(--radius); padding: 24px; background: rgba(255,255,255,.04); }
+.services h3 { color: var(--gold); }
+.services p { color: rgba(255,255,255,.8); margin: 0; }
+.steps { margin-top: 56px; }
+.steps ol { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; counter-reset: s; }
+.steps li { counter-increment: s; border-top: 2px solid var(--gold); padding-top: 14px; }
+.steps li::before { content: counter(s, decimal-leading-zero); display: block; font-family: var(--serif); color: var(--sky); font-size: 1.3rem; margin-bottom: 4px; }
+.steps b { display: block; }
+.steps span { font-size: .88rem; color: rgba(255,255,255,.75); }
+
+.builder { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; }
+.builder > div p:not(.eyebrow) { color: var(--muted); }
+.calc, .order-form { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 28px; box-shadow: var(--shadow); display: grid; gap: 16px; }
+.calc { grid-template-columns: 1fr 1fr; }
+label { display: grid; gap: 6px; font-size: .9rem; font-weight: 600; color: var(--navy); }
+input, select, textarea { font: inherit; font-weight: 400; color: var(--ink); border: 1px solid #CFC6AE; border-radius: 10px; padding: 11px 12px; background: #fff; width: 100%; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--sky); outline-offset: 1px; border-color: var(--sky); }
+.calc-total { grid-column: 1 / -1; background: var(--navy); color: #fff; border-radius: 14px; padding: 18px 20px; display: grid; gap: 2px; }
+.calc-total span { font-size: .85rem; opacity: .8; }
+.calc-total strong { font-family: var(--serif); font-size: 2rem; color: var(--gold); }
+.calc-total small { opacity: .75; }
+.calc .btn { grid-column: 1 / -1; }
+
+.about { display: grid; grid-template-columns: 1.3fr .7fr; gap: 48px; align-items: start; }
+.about p { color: var(--muted); }
+.team-h { margin-top: 26px; }
+.team { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.team li { background: var(--ivory); border: 1px solid var(--line); padding: 8px 14px; border-radius: 999px; font-size: .92rem; }
+.audience { background: var(--navy); color: #fff; border-radius: 20px; padding: 28px; }
+.audience h3 { color: var(--gold); }
+.audience ul { padding-left: 18px; margin: 0; display: grid; gap: 10px; color: rgba(255,255,255,.85); font-size: .95rem; }
+.audience b { color: #fff; }
+
+.order { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; align-items: start; }
+.order-intro p:not(.eyebrow) { color: var(--muted); }
+.demo-note { background: #FFF6D8; border: 1px solid #EBD48A; border-radius: 12px; padding: 14px 16px; font-size: .92rem; color: #5A4A10; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.check { display: flex; align-items: flex-start; gap: 10px; font-weight: 400; color: var(--ink); }
+.check input { width: 18px; height: 18px; margin-top: 3px; flex: none; }
+.form-error { color: #B3261E; font-weight: 600; margin: 0; }
+.invalid { border-color: #B3261E !important; background: #FFF5F4; }
+
+details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+summary { cursor: pointer; font-weight: 600; color: var(--navy); font-size: 1.04rem; }
+details p { color: var(--muted); margin: 10px 0 0; }
+
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.muted { color: rgba(255,255,255,.7); }
+.contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.contact-list li { border-bottom: 1px solid rgba(255,255,255,.15); padding-bottom: 10px; }
+.contact-list span { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; color: var(--gold); }
+
+.site-footer { background: #071A31; color: rgba(255,255,255,.7); padding: 26px 0; font-size: .9rem; }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.footer-inner p { margin: 0; }
+.logo.small { font-size: 1rem; color: #fff; }
+.site-footer a { text-decoration: none; }
+
+.modal { position: fixed; inset: 0; background: rgba(7,26,49,.6); display: grid; place-items: center; z-index: 200; padding: 16px; }
+.modal[hidden] { display: none; }
+.modal-card { background: #fff; border-radius: 20px; padding: 28px; max-width: 460px; width: 100%; box-shadow: 0 30px 60px rgba(0,0,0,.3); }
+.modal-card .small { font-size: .85rem; color: var(--muted); }
+
+/* Responsive */
+@media (max-width: 1020px) {
+  .boxes, .collections { grid-template-columns: repeat(2, 1fr); }
+  .features, .services { grid-template-columns: repeat(2, 1fr); }
+  .steps ol { grid-template-columns: repeat(3, 1fr); }
+  .main-nav { gap: 14px; }
+}
+.main-nav a, .logo { white-space: nowrap; }
+@media (max-width: 1080px) {
+  .burger { display: block; margin-left: auto; }
+  .lang { order: 3; }
+  .main-nav { position: fixed; top: 68px; left: 0; right: 0; background: var(--navy); flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 20px; transform: translateY(-120%); transition: transform .25s; box-shadow: 0 20px 30px rgba(0,0,0,.25); }
+  .main-nav.open { transform: translateY(0); }
+  .main-nav a { padding: 14px 4px; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .main-nav .btn { margin-top: 14px; border-bottom: 0; }
+}
+@media (max-width: 860px) {
+  .burger { display: block; margin-left: auto; }
+  .lang { order: 3; }
+  .main-nav { position: fixed; top: 68px; left: 0; right: 0; background: var(--navy); flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 20px; transform: translateY(-120%); transition: transform .25s; box-shadow: 0 20px 30px rgba(0,0,0,.25); }
+  .main-nav.open { transform: translateY(0); }
+  .main-nav a { padding: 14px 4px; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .main-nav .btn { margin-top: 14px; border-bottom: 0; }
+  .hero { padding: 56px 0 72px; }
+  .hero-grid, .builder, .about, .order, .contact { grid-template-columns: 1fr; gap: 32px; }
+  .hero-visual { max-width: 420px; }
+  .hero-badge { right: 8px; }
+}
+@media (max-width: 560px) {
+  .section { padding: 64px 0; }
+  .boxes, .collections, .features, .services { grid-template-columns: 1fr; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .steps ol { grid-template-columns: 1fr; }
+  .calc, .row2 { grid-template-columns: 1fr; }
+  .lang { display: none; }
+  .hero-badge { position: static; margin-top: 14px; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .main-nav { transition: none; } }
+
+</style>
+</head>
+<body>
+
+  <a class="skip" href="#main">Негізгі мазмұнға өту</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="Diplomatic Box — басты бет">
+        <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B2545"/><rect x="14" y="24" width="36" height="26" rx="3" fill="none" stroke="#C9A227" stroke-width="3"/><rect x="11" y="17" width="42" height="9" rx="2" fill="#C9A227"/><path d="M32 17v33" stroke="#0B2545" stroke-width="3"/><path d="M32 17c-4-8-13-7-11-1 1 3 7 3 11 1zm0 0c4-8 13-7 11-1-1 3-7 3-11 1z" fill="#00AFCA"/></svg>
+        <span><strong>Diplomatic</strong> Box</span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Негізгі мәзір">
+        <a href="#boxes">Жинақтар</a>
+        <a href="#collections">Коллекциялар</a>
+        <a href="#services">Қызметтер</a>
+        <a href="#about">Жоба туралы</a>
+        <a href="#contact">Байланыс</a>
+        <a class="btn btn-gold btn-sm" href="#order">Тапсырыс беру</a>
+      </nav>
+      <div class="lang" aria-label="Тіл">
+        <span class="active" title="Қазақ тілі">ҚАЗ</span>
+        <span class="soon" title="Жақында">RU</span>
+        <span class="soon" title="Жақында">EN</span>
+      </div>
+      <button class="burger" id="burger" aria-label="Мәзірді ашу" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="ornament-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Дипломатиялық протоколға сай сыйлық жинақтары</p>
+          <h1>Қазақстанның мәдениетін <span>әлемге сыйлаңыз</span></h1>
+          <p class="lead">Diplomatic Box — шетелдік делегацияларға, елшіліктерге, халықаралық ұйымдарға және іскерлік кездесулерге арналған ұлттық нақыштағы премиум сыйлық жинақтары. Әр жинақ сыйлық алушы елдің мәдениеті мен этикетіне бейімделеді.</p>
+          <div class="hero-cta">
+            <a class="btn btn-gold" href="#order">Тапсырыс беру</a>
+            <a class="btn btn-ghost" href="#collections">Коллекцияларды көру</a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong>4</strong><span>жинақ түрі</span></li>
+            <li><strong>4</strong><span>елдік коллекция</span></li>
+            <li><strong>3</strong><span>тілдегі буклет</span></li>
+            <li><strong>40–100</strong><span>мың ₸ бір жинақ</span></li>
+          </ul>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-card">
+            <svg class="box-ill vip" viewBox="0 0 200 170"><path d="M30 70h140v86a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8z" fill="var(--box-body)"/><path d="M22 52a6 6 0 0 1 6-6h144a6 6 0 0 1 6 6v20H22z" fill="var(--box-lid)"/><rect x="90" y="46" width="20" height="118" fill="var(--box-ribbon)"/><path d="M100 46c-12-26-46-26-40-6 4 12 26 10 40 6zm0 0c12-26 46-26 40-6-4 12-26 10-40 6z" fill="var(--box-ribbon)"/><g transform="translate(46 98) scale(.36)" style="color:var(--box-ornament)"><path d="M60 52V30M60 30c-6-14-22-20-34-12-9 6-6 20 4 20 8 0 10-10 3-12M60 30c6-14 22-20 34-12 9 6 6 20-4 20-8 0-10-10-3-12M60 30c-4-8-4-16 0-22 4 6 4 14 0 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(114 98) scale(.36)" style="color:var(--box-ornament)"><path d="M60 52V30M60 30c-6-14-22-20-34-12-9 6-6 20 4 20 8 0 10-10 3-12M60 30c6-14 22-20 34-12 9 6 6 20-4 20-8 0-10-10-3-12M60 30c-4-8-4-16 0-22 4 6 4 14 0 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+            <div class="hero-tag">
+              <span>VIP Delegation Box</span>
+              <small>Ұлттық қолөнер · премиум қаптама · 3 тілдегі буклет</small>
+            </div>
+          </div>
+          <div class="hero-badge"><svg viewBox="0 0 120 60"><path d="M60 52V30M60 30c-6-14-22-20-34-12-9 6-6 20 4 20 8 0 10-10 3-12M60 30c6-14 22-20 34-12 9 6 6 20-4 20-8 0-10-10-3-12M60 30c-4-8-4-16 0-22 4 6 4 14 0 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Қошқар мүйіз — береке мен құрмет белгісі</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="section" id="why">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Неге Diplomatic Box?</p>
+          <h2>Қарапайым кәдесый емес — мәдени дипломатия құралы</h2>
+          <p>Ресми кездесулерде сыйлық — мемлекеттің мәдениетін, тарихын және қонаққа деген құрметін көрсететін белгі. Біз сыйлықты жай сатпаймыз: әр жинақты нақты елге, іс-шараға және протокол талаптарына сай дайындаймыз.</p>
+        </div>
+        <div class="features">
+          <article class="feature"><div class="f-icon">文</div><h3>Көптілді буклет</h3><p>Сыйлықтың тарихы мен мағынасы қазақ, ағылшын және сыйлық алушының ана тілінде түсіндіріледі.</p></article>
+          <article class="feature"><div class="f-icon">◆</div><h3>Протоколға сай безендіру</h3><p>Ресми кездесулердің талаптары, түстер мен символдардың мағынасы, ұсыну мәдениеті ескеріледі.</p></article>
+          <article class="feature"><div class="f-icon">⌖</div><h3>Елдерге арналған коллекциялар</h3><p>Japan, Turkey, France, China Edition — әр елдің сыйлық беру дәстүріне бейімделген жинақтар.</p></article>
+          <article class="feature"><div class="f-icon">✎</div><h3>Жеке тапсырыс</h3><p>Ұйым логотипі, мемлекет атауы немесе арнайы құттықтау мәтіні гравировкамен түсіріледі.</p></article>
+          <article class="feature"><div class="f-icon">⇄</div><h3>Жеткізу қызметі</h3><p>Дайын жинақтар елшіліктерге, қонақүйлерге, конференция және кездесу орындарына уақытылы жеткізіледі.</p></article>
+          <article class="feature"><div class="f-icon">✦</div><h3>Премиум қаптама</h3><p>Ұлттық өрнекпен безендірілген сапалы қораптар сыйлықтың құндылығын арттырады.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOXES -->
+    <section class="section section-ivory" id="boxes">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Өнімдер</p>
+          <h2>Сыйлық жинақтарының түрлері</h2>
+          <p>Бағалар бір жинаққа берілген, ҚҚС-сыз. Нақты құрамы мен бағасы тапсырыс берушінің бюджеті мен талаптарына қарай келісіледі.</p>
+        </div>
+        <div class="boxes">
+          <article class="box-card" data-box="Business Box">
+            <svg class="box-ill business" viewBox="0 0 200 170" aria-hidden="true"><path d="M30 70h140v86a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8z" fill="var(--box-body)"/><path d="M22 52a6 6 0 0 1 6-6h144a6 6 0 0 1 6 6v20H22z" fill="var(--box-lid)"/><rect x="90" y="46" width="20" height="118" fill="var(--box-ribbon)"/><path d="M100 46c-12-26-46-26-40-6 4 12 26 10 40 6zm0 0c12-26 46-26 40-6-4 12-26 10-40 6z" fill="var(--box-ribbon)"/><g transform="translate(46 98) scale(.36)" style="color:var(--box-ornament)"><path d="M60 52V30M60 30c-6-14-22-20-34-12-9 6-6 20 4 20 8 0 10-10 3-12M60 30c6-14 22-20 34-12 9 6 6 20-4 20-8 0-10-10-3-12M60 30c-4-8-4-16 0-22 4 6 4 14 0 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(114 98) scale(.36)" style="color:var(--box-ornament)"><path d="M60 52V30M60 30c-6-14-22-20-34-12-9 6-6 20 4 20 8 0 10-10 3-12M60 30c6-14 22-20 34-12 9 6 6 20-4 20-8 0-10-10-3-12M60 30c-4-8-4-16 0-22 4 6 4 14 0 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+            <h3>Business Box</h3>
+            <p class="price">40 000 ₸</p>
+            <p>Іскерлік кездесулер мен серіктестерге арналған ықшам жинақ.</p>
+            <ul><li>Ұлттық нақыштағы кәдесый</li><li>Брендтелген премиум қорап</li><li>Ақпараттық буклет</li></ul>
+            <a class="btn btn-outline order-link" href="#order">Таңдау</a>
+          </article>
+          <article class="box-card" data-box="Country Edition">
+            <svg class="box-ill country" viewBox="0 0 200 170" aria-hidden="true"><path d="M30 70h140v86a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8z" fill="var(--box-body)"/><path d="M22 52a6 6 0 0 1 6-6h144a6 6 0 0 1 6 6v20H22z" fill="var(--box-lid)"/><rect x="90" y="46" width="20" height="118" fill="var(--box-ribbon)"/><path d="M100 46c-12-26-46-26-40-6 4 12 26 10 40 6zm0 0c12-26 46-26 40-6-4 12-26 10-40 6z" fill="var(--box-ribbon)"/><g transform="translate(46 98) scale(.36)" style="color:var(--box-ornament)"><path d="M60 52V30M60 30c-6-14-22-20-34-12-9 6-6 20 4 20 8 0 10-10 3-12M60 30c6-14 22-20 34-12 9 6 6 20-4 20-8 0-10-10-3-12M60 30c-4-8-4-16 0-22 4 6 4 14 0 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(114 98) scale(.36)" style="color:var(--box-ornament)"><path d="M60 52V30M60 30c-6-14-22-20-34-12-9 6-6 20 4 20 8 0 10-10 3-12M60 30c6-14 22-20 34-12 9 6 6 20-4 20-8 0-10-10-3-12M60 30c-4-8-4-16 0-22 4 6 4 14 0 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+            <h3>Country Edition</h3>
+            <p class="price">65 000 ₸</p>
+            <p>Нақты елдің мәдениетіне бейімделген коллекциялық жинақ.</p>
+            <ul><li>Елге арналған құрам</li><li>Ана тіліндегі буклет</li><li>Ұлттық өрнекті қаптама</li></ul>
+            <a class="btn btn-outline order-link" href="#order">Таңдау</a>
+          </article>
+          <article class="box-card featured" data-box="Embassy Protocol">
+            <span class="ribbon">Елшіліктер үшін</span>
+            <svg class="box-ill embassy" viewBox="0 0 200 170" aria-hidden="true"><path d="M30 70h140v86a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8z" fill="var(--box-body)"/><path d="M22 52a6 6 0 0 1 6-6h144a6 6 0 0 1 6 6v20H22z" fill="var(--box-lid)"/><rect x="90" y="46" width="20" height="118" fill="var(--box-ribbon)"/><path d="M100 46c-12-26-46-26-40-6 4 12 26 10 40 6zm0 0c12-26 46-26 40-6-4 12-26 10-40 6z" fill="var(--box-ribbon)"/><g transform="translate(46 98) scale(.36)" style="color:var(--box-ornament)"><path d="M60 52V30M60 30c-6-14-22-20-34-12-9 6-6 20 4 20 8 0 10-10 3-12M60 30c6-14 22-20 34-12 9 6 6 20-4 20-8 0-10-10-3-12M60 30c-4-8-4-16 0-22 4 6 4 14 0 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(114 98) scale(.36)" style="color:var(--box-ornament)"><path d="M60 52V30M60 30c-6-14-22-20-34-12-9 6-6 20 4 20 8 0 10-10 3-12M60 30c6-14 22-20 34-12 9 6 6 20-4 20-8 0-10-10-3-12M60 30c-4-8-4-16 0-22 4 6 4 14 0 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+            <h3>Embassy Protocol</h3>
+            <p class="price">85 000 ₸</p>
+            <p>Ресми қабылдаулар мен протоколдық іс-шараларға арналған жинақ.</p>
+            <ul><li>Қолөнер бұйымы мен гравировка</li><li>Протоколдық тексеру чек-листі</li><li>3 тілдегі буклет + QR-аудиогид</li></ul>
+            <a class="btn btn-gold order-link" href="#order">Таңдау</a>
+          </article>
+          <article class="box-card" data-box="VIP Delegation Box">
+            <svg class="box-ill vip" viewBox="0 0 200 170" aria-hidden="true"><path d="M30 70h140v86a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8z" fill="var(--box-body)"/><path d="M22 52a6 6 0 0 1 6-6h144a6 6 0 0 1 6 6v20H22z" fill="var(--box-lid)"/><rect x="90" y="46" width="20" height="118" fill="var(--box-ribbon)"/><path d="M100 46c-12-26-46-26-40-6 4 12 26 10 40 6zm0 0c12-26 46-26 40-6-4 12-26 10-40 6z" fill="var(--box-ribbon)"/><g transform="translate(46 98) scale(.36)" style="color:var(--box-ornament)"><path d="M60 52V30M60 30c-6-14-22-20-34-12-9 6-6 20 4 20 8 0 10-10 3-12M60 30c6-14 22-20 34-12 9 6 6 20-4 20-8 0-10-10-3-12M60 30c-4-8-4-16 0-22 4 6 4 14 0 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(114 98) scale(.36)" style="color:var(--box-ornament)"><path d="M60 52V30M60 30c-6-14-22-20-34-12-9 6-6 20 4 20 8 0 10-10 3-12M60 30c6-14 22-20 34-12 9 6 6 20-4 20-8 0-10-10-3-12M60 30c-4-8-4-16 0-22 4 6 4 14 0 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+            <h3>VIP Delegation Box</h3>
+            <p class="price">100 000 ₸</p>
+            <p>Жоғары деңгейлі делегацияларға арналған эксклюзивті жинақ.</p>
+            <ul><li>Таңдаулы қолөнер шығармасы</li><li>Жеке құттықтау мәтіні</li><li>Ұсынуға дайын VIP-қаптама</li></ul>
+            <a class="btn btn-outline order-link" href="#order">Таңдау</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLECTIONS -->
+    <section class="section" id="collections">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Коллекциялар</p>
+          <h2>Әр елге — өз тілінде сөйлейтін сыйлық</h2>
+          <p>Коллекцияны дайындағанда сыйлық алушы мемлекеттің мәдени ерекшеліктері, ұлттық дәстүрлері және дипломатиялық протокол талаптары ескеріледі.</p>
+        </div>
+        <div class="collections">
+          <article class="col-card jp">
+            <div class="col-top"><span class="col-code">JP</span><h3>Japan Edition</h3></div>
+            <p class="col-items">Ұлттық өрнекті шай ыдысы, қазақстандық шай, шағын қолөнер бұйымы, ақпараттық буклет</p>
+            <p class="col-feature">Минималистік дизайн, ұқыптылық және үйлесімділік</p>
+          </article>
+          <article class="col-card tr">
+            <div class="col-top"><span class="col-code">TR</span><h3>Turkey Edition</h3></div>
+            <p class="col-items">Ұлттық ою-өрнекті кәдесый, қазақтың дәстүрлі тәттілері, шағын домбыра, ақпараттық буклет</p>
+            <p class="col-feature">Түркі халықтарының мәдени байланысын көрсету</p>
+          </article>
+          <article class="col-card fr">
+            <div class="col-top"><span class="col-code">FR</span><h3>France Edition</h3></div>
+            <p class="col-items">Ұлттық нақыштағы жібек орамал, қазақстандық шоколад, сәндік қолөнер бұйымы, ақпараттық буклет</p>
+            <p class="col-feature">Талғампаздық, эстетика және премиум дизайн</p>
+          </article>
+          <article class="col-card cn">
+            <div class="col-top"><span class="col-code">CN</span><h3>China Edition</h3></div>
+            <p class="col-items">Қазақстандық бал, ұлттық өрнекті шай жинағы, сәндік кәдесый, ақпараттық буклет</p>
+            <p class="col-feature">Сыйлық беру дәстүрлерін ескеретін үйлесімді дизайн</p>
+          </article>
+        </div>
+        <p class="soon-line">Жоспарда: <span>Arab Edition</span><span>USA Edition</span><span>Korea Edition</span></p>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section section-navy" id="services">
+      <div class="container">
+        <div class="section-head light">
+          <p class="eyebrow">Қызметтер</p>
+          <h2>Сыйлықтан бастап ұсынуға дейін — бір терезеде</h2>
+        </div>
+        <div class="services">
+          <article><h3>Жинақ конструкторы</h3><p>Жинақ түрін, коллекцияны, буклет тілін және санын таңдап, алдын ала құнын бірден көріңіз.</p></article>
+          <article><h3>Логотип және гравировка</h3><p>Ұйым логотипі, мемлекет атауы немесе құттықтау мәтіні серіктес шеберханада түсіріледі.</p></article>
+          <article><h3>Көптілді буклет және QR-гид</h3><p>Сыйлықтың тарихы, мағынасы туралы мәтін және Қазақстан мәдениеті туралы бейне/аудиоға QR-сілтеме.</p></article>
+          <article><h3>Протоколдық тексеру</h3><p>Жөнелтер алдында әр жинақ чек-лист бойынша тексеріледі: мәдени тыйымдар, аударма дәлдігі, қаптама тазалығы.</p></article>
+          <article><h3>Корпоративтік тапсырыс</h3><p>Форумдар, саммиттер және делегацияларға арналған партиялар; шарт, шот-фактура және ЭЦҚ арқылы құжат айналымы.</p></article>
+          <article><h3>Жеткізу</h3><p>Елшіліктерге, қонақүйлерге, конференция залдарына және кездесу орындарына уақытылы жеткізу.</p></article>
+        </div>
+
+        <div class="steps">
+          <h3>Тапсырыс қалай орындалады</h3>
+          <ol>
+            <li><b>Өтінім</b><span>Сайттағы форма немесе байланыс арқылы</span></li>
+            <li><b>Ел мен бюджет</b><span>Жинақ түрі, коллекция және саны келісіледі</span></li>
+            <li><b>Дизайн</b><span>Логотип, мәтін, буклет тілі бекітіледі</span></li>
+            <li><b>Жинақтау және тексеру</b><span>Протоколдық чек-лист бойынша бақылау</span></li>
+            <li><b>Жеткізу</b><span>Іс-шара орнына уақытылы тапсыру</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALCULATOR -->
+    <section class="section section-ivory" id="builder">
+      <div class="container builder">
+        <div>
+          <p class="eyebrow">Жинақ конструкторы</p>
+          <h2>Алдын ала құнын есептеңіз</h2>
+          <p>Есеп шамамен алынған, ҚҚС-сыз. Нақты баға құрамға, гравировкаға және жеткізу орнына қарай коммерциялық ұсыныста бекітіледі.</p>
+        </div>
+        <form class="calc" id="calc" onsubmit="return false">
+          <label>Жинақ түрі
+            <select id="calc-box">
+              <option value="40000">Business Box — 40 000 ₸</option>
+              <option value="65000" selected>Country Edition — 65 000 ₸</option>
+              <option value="85000">Embassy Protocol — 85 000 ₸</option>
+              <option value="100000">VIP Delegation Box — 100 000 ₸</option>
+            </select>
+          </label>
+          <label>Коллекция
+            <select id="calc-col">
+              <option>Japan Edition</option><option>Turkey Edition</option><option>France Edition</option><option>China Edition</option><option>Жеке тұжырымдама</option>
+            </select>
+          </label>
+          <label>Буклет тілі
+            <select id="calc-lang">
+              <option>Қазақша + ағылшынша</option><option>Қазақша + ағылшынша + жапонша</option><option>Қазақша + ағылшынша + түрікше</option><option>Қазақша + ағылшынша + французша</option><option>Қазақша + ағылшынша + қытайша</option>
+            </select>
+          </label>
+          <label>Саны
+            <input id="calc-qty" type="number" min="1" max="1000" value="10" inputmode="numeric">
+          </label>
+          <div class="calc-total" aria-live="polite">
+            <span>Алдын ала құны</span>
+            <strong id="calc-sum">650 000 ₸</strong>
+            <small id="calc-note">10 × 65 000 ₸</small>
+          </div>
+          <button type="button" class="btn btn-gold" id="calc-to-order">Осы жинаққа өтінім беру</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container about">
+        <div>
+          <p class="eyebrow">Жоба туралы</p>
+          <h2>Мәдениетті таныстыратын кәсіпкерлік жоба</h2>
+          <p>«Diplomatic Box» — Ш. Есенов атындағы Каспий технологиялар және инжиниринг университетінің «Каспий маңы елдерінің халықаралық қатынастары» бағдарламасы студенттерінің кәсіпкерлік жобасы. Мақсаты — Қазақстанның ұлттық мәдениетін халықаралық деңгейде таныту және әр мемлекеттің мәдени ерекшелігі мен дипломатиялық этикетіне сай сапалы сыйлық жинақтарын ұсыну.</p>
+          <p>Жоба ұлттық қолөнер бұйымдарын, заманауи дизайнды, премиум қаптаманы және көптілді ақпараттық буклеттерді біріктіреді. Қолөнер бұйымдары жергілікті шеберлерден алынады — бұл отандық қолөнерді қолдауға да мүмкіндік береді.</p>
+          <h3 class="team-h">Команда</h3>
+          <ul class="team">
+            <li>Жанқабыл Аружан</li><li>Жексембай Нұрай</li><li>Қоблан Шынар</li><li>Нұрлан Кәусар</li><li>Сыдықжан Талшын</li>
+          </ul>
+        </div>
+        <aside class="audience">
+          <h3>Кімдерге арналған</h3>
+          <ul>
+            <li><b>Мемлекеттік органдар</b> — шетелдік ресми делегацияларды қабылдайтын министрліктер, әкімдіктер</li>
+            <li><b>Елшіліктер мен халықаралық ұйымдар</b> — ресми кездесулер мен мәдени шаралар</li>
+            <li><b>Ірі компаниялар</b> — шетелдік серіктестер мен инвесторлармен іскерлік кездесулер</li>
+            <li><b>Форум ұйымдастырушылары мен қонақүйлер</b> — делегаттарға арналған сыйлықтар</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ORDER -->
+    <section class="section section-ivory" id="order">
+      <div class="container order">
+        <div class="order-intro">
+          <p class="eyebrow">Тапсырыс беру</p>
+          <h2>Өтінім қалдырыңыз</h2>
+          <p>Форманы толтырыңыз — менеджер коммерциялық ұсыныс дайындайды.</p>
+          <div class="demo-note" role="note"><b>Демо режим.</b> Бұл форма көрсетілім үшін жасалған: деректер ешқайда жіберілмейді және сақталмайды.</div>
+        </div>
+        <form class="order-form" id="order-form" novalidate>
+          <div class="row2">
+            <label>Аты-жөні *<input name="name" required autocomplete="name"></label>
+            <label>Ұйым *<input name="org" required autocomplete="organization"></label>
+          </div>
+          <div class="row2">
+            <label>E-mail *<input name="email" type="email" required autocomplete="email"></label>
+            <label>Телефон *<input name="phone" type="tel" required autocomplete="tel" placeholder="+7"></label>
+          </div>
+          <div class="row2">
+            <label>Жинақ түрі *
+              <select name="box" id="order-box" required>
+                <option value="">Таңдаңыз</option>
+                <option>Business Box</option><option>Country Edition</option><option>Embassy Protocol</option><option>VIP Delegation Box</option>
+              </select>
+            </label>
+            <label>Коллекция
+              <select name="collection" id="order-col">
+                <option>Japan Edition</option><option>Turkey Edition</option><option>France Edition</option><option>China Edition</option><option>Жеке тұжырымдама</option>
+              </select>
+            </label>
+          </div>
+          <div class="row2">
+            <label>Саны *<input name="qty" id="order-qty" type="number" min="1" value="1" required></label>
+            <label>Қажетті күні<input name="date" type="date"></label>
+          </div>
+          <label>Қосымша тілек (логотип, мәтін, буклет тілі)<textarea name="msg" rows="3"></textarea></label>
+          <label class="check"><input type="checkbox" name="agree" required> Деректерімді өтінімді өңдеу үшін пайдалануға келісемін *</label>
+          <p class="form-error" id="form-error" hidden>Жұлдызшамен белгіленген өрістерді дұрыс толтырыңыз.</p>
+          <button class="btn btn-gold" type="submit">Өтінім жіберу (демо)</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container narrow">
+        <div class="section-head"><p class="eyebrow">Жиі қойылатын сұрақтар</p><h2>Сұрақ-жауап</h2></div>
+        <details><summary>Тапсырыс қанша уақытта дайындалады?</summary><p>Мерзім жинақ түріне, санына және гравировкаға байланысты. Нақты мерзім өтінім қаралғаннан кейін коммерциялық ұсыныста көрсетіледі; ресми іс-шараларға тапсырысты алдын ала беру ұсынылады.</p></details>
+        <details><summary>Ұйымдар үшін төлем қалай жүргізіледі?</summary><p>Шарт, шот-фактура және ЭЦҚ арқылы электрондық құжат айналымы қарастырылған; банктік карта арқылы төлеу де мүмкін.</p></details>
+        <details><summary>Сыйлық қабылдауға қатысты шектеулер ескеріле ме?</summary><p>Иә. Жинақ құрамын келісу кезінде сыйлық алушы елдің мәдени тыйымдары мен тапсырыс берушінің ішкі ережелері ескеріледі.</p></details>
+        <details><summary>Бір данаға тапсырыс беруге бола ма?</summary><p>Иә, жеке тапсырыс бір жинақтан басталады. Ірі партияларға жеке коммерциялық ұсыныс дайындалады.</p></details>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section-navy" id="contact">
+      <div class="container contact">
+        <div>
+          <p class="eyebrow">Байланыс</p>
+          <h2>Бізбен байланысыңыз</h2>
+          <p class="muted">Байланыс деректері жоба тіркелгеннен кейін нақтыланады.</p>
+        </div>
+        <ul class="contact-list">
+          <li><span>Мекенжай</span>Ақтау қ., [толтыру қажет]</li>
+          <li><span>Телефон</span>[толтыру қажет]</li>
+          <li><span>E-mail</span>[толтыру қажет]</li>
+          <li><span>Instagram</span>[толтыру қажет]</li>
+          <li><span>Жұмыс уақыты</span>Дс–Жм, 9:00–18:00</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="logo small"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B2545"/><rect x="14" y="24" width="36" height="26" rx="3" fill="none" stroke="#C9A227" stroke-width="3"/><rect x="11" y="17" width="42" height="9" rx="2" fill="#C9A227"/><path d="M32 17v33" stroke="#0B2545" stroke-width="3"/><path d="M32 17c-4-8-13-7-11-1 1 3 7 3 11 1zm0 0c4-8 13-7 11-1-1 3-7 3-11 1z" fill="#00AFCA"/></svg><span><strong>Diplomatic</strong> Box</span></div>
+      <p>© <span id="year">2026</span> Diplomatic Box · Студенттік кәсіпкерлік жоба · Ақтау</p>
+      <a href="#top">Жоғары ↑</a>
+    </div>
+  </footer>
+
+  <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h3 id="modal-title">Өтінім қабылданды (демо)</h3>
+      <p id="modal-text"></p>
+      <p class="small">Демо режим: хабарлама жіберілмеді, деректер сақталмады.</p>
+      <button class="btn btn-gold" id="modal-close" type="button">Жабу</button>
+    </div>
+  </div>
+
+  <script>
+// Diplomatic Box — сайт сценарийі (демо). Ешқандай дерек сыртқа жіберілмейді.
+(function () {
+  "use strict";
+
+  var fmt = function (n) {
+    return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₸";
+  };
+
+  // Мобильді мәзір
+  var burger = document.getElementById("burger");
+  var nav = document.getElementById("main-nav");
+  if (burger && nav) {
+    burger.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+      burger.setAttribute("aria-label", open ? "Мәзірді жабу" : "Мәзірді ашу");
+    });
+    nav.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") {
+        nav.classList.remove("open");
+        burger.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  // Жыл
+  var y = document.getElementById("year");
+  if (y) y.textContent = new Date().getFullYear();
+
+  var orderBox = document.getElementById("order-box");
+  var orderCol = document.getElementById("order-col");
+  var orderQty = document.getElementById("order-qty");
+
+  // Карточкадағы «Таңдау» батырмасы тапсырыс формасын толтырады
+  document.querySelectorAll(".order-link").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var card = a.closest("[data-box]");
+      if (card && orderBox) orderBox.value = card.getAttribute("data-box");
+    });
+  });
+
+  // Калькулятор
+  var calcBox = document.getElementById("calc-box");
+  var calcCol = document.getElementById("calc-col");
+  var calcQty = document.getElementById("calc-qty");
+  var calcSum = document.getElementById("calc-sum");
+  var calcNote = document.getElementById("calc-note");
+
+  function recalc() {
+    var price = parseInt(calcBox.value, 10) || 0;
+    var qty = Math.max(1, Math.min(1000, parseInt(calcQty.value, 10) || 1));
+    calcSum.textContent = fmt(price * qty);
+    calcNote.textContent = qty + " × " + fmt(price) + " · ҚҚС-сыз, алдын ала есеп";
+  }
+  if (calcBox && calcQty) {
+    calcBox.addEventListener("change", recalc);
+    calcQty.addEventListener("input", recalc);
+    recalc();
+  }
+
+  var toOrder = document.getElementById("calc-to-order");
+  if (toOrder) {
+    toOrder.addEventListener("click", function () {
+      var label = calcBox.options[calcBox.selectedIndex].text.split(" — ")[0];
+      orderBox.value = label;
+      orderCol.value = calcCol.value;
+      orderQty.value = Math.max(1, parseInt(calcQty.value, 10) || 1);
+      document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+    });
+  }
+
+  // Тапсырыс формасы — тек демо
+  var form = document.getElementById("order-form");
+  var err = document.getElementById("form-error");
+  var modal = document.getElementById("modal");
+  var modalText = document.getElementById("modal-text");
+  var lastFocus = null;
+
+  function closeModal() {
+    modal.hidden = true;
+    if (lastFocus) lastFocus.focus();
+  }
+
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var ok = true;
+      form.querySelectorAll("[required]").forEach(function (el) {
+        var valid = el.type === "checkbox" ? el.checked : el.checkValidity() && el.value.trim() !== "";
+        el.classList.toggle("invalid", !valid);
+        if (!valid) ok = false;
+      });
+      err.hidden = ok;
+      if (!ok) return;
+
+      var data = new FormData(form);
+      var prices = { "Business Box": 40000, "Country Edition": 65000, "Embassy Protocol": 85000, "VIP Delegation Box": 100000 };
+      var qty = parseInt(data.get("qty"), 10) || 1;
+      var box = data.get("box");
+      modalText.textContent = data.get("org") + " үшін өтінім: " + box + " (" + data.get("collection") + ") × " + qty +
+        ". Алдын ала құны: " + fmt((prices[box] || 0) * qty) + " (ҚҚС-сыз).";
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      document.getElementById("modal-close").focus();
+      form.reset();
+    });
+  }
+  if (modal) {
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+  }
+})();
+
+</script>
+</body>
+</html>
